@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 48 6% 92%;
+    --foreground: 60 3% 14%;
+
+    --card: 42 18% 97%;
+    --card-foreground: 60 3% 14%;
+
+    --popover: 42 18% 97%;
+    --popover-foreground: 60 3% 14%;
+
+    --primary: 9 89% 48%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 9 91% 42%;
+
+    --secondary: 45 9% 90%;
+    --secondary-foreground: 60 3% 14%;
+
+    --muted: 45 9% 90%;
+    --muted-foreground: 50 4% 42%;
+
+    --accent: 12 85% 96%;
+    --accent-foreground: 9 89% 48%;
+
+    --destructive: 0 75% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 60 3% 82%;
+    --input: 60 3% 82%;
+    --ring: 9 89% 48%;
+
+    --radius: 0.85rem;
+
+    --gradient-hero: linear-gradient(135deg, hsl(9 89% 48%), hsl(15 89% 56%));
+    --gradient-subtle: linear-gradient(180deg, hsl(48 6% 92%), hsl(42 18% 97%));
+
+    --shadow-sm: 0 1px 2px 0 hsl(60 3% 14% / 0.04);
+    --shadow-md: 0 10px 30px -14px hsl(60 3% 14% / 0.18);
+    --shadow-lg: 0 24px 60px -24px hsl(60 3% 14% / 0.24);
+
+    --sidebar-background: 60 3% 14%;
+    --sidebar-foreground: 42 18% 97%;
+    --sidebar-primary: 9 89% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 60 3% 20%;
+    --sidebar-accent-foreground: 42 18% 97%;
+    --sidebar-border: 60 3% 24%;
+    --sidebar-ring: 9 89% 48%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: #ececea;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    min-width: 320px;
+  }
+
+  ::selection {
+    background: rgba(231, 43, 13, 0.2);
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  .font-editorial {
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Baskerville,
+      'Times New Roman', serif;
+  }
+
+  .section-kicker {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.38);
+  }
+
+  .wealth-grid {
+    background-image:
+      linear-gradient(rgba(30, 30, 28, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30, 30, 28, 0.025) 1px, transparent 1px);
+    background-size: 52px 52px;
+    mask-image: linear-gradient(to bottom, black, transparent 82%);
+  }
+
+  .wealth-architecture {
+    background:
+      linear-gradient(135deg, transparent 0 53%, rgba(255,255,255,.07) 53% 54%, transparent 54% 100%),
+      linear-gradient(35deg, transparent 0 46%, rgba(255,255,255,.05) 46% 47%, transparent 47% 100%),
+      linear-gradient(90deg, transparent 0 68%, rgba(255,255,255,.06) 68% 69%, transparent 69% 100%),
+      radial-gradient(circle at 78% 25%, rgba(231,43,13,.18), transparent 28%);
+  }
+}
