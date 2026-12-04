@@ -25,6 +25,11 @@ export default function Sitemap() {
       category: 'Services',
       pages: [
         {
+          title: 'Quant Safe · Post-Quantum Readiness',
+          url: '/services/quantum-readiness',
+          description: 'Scoped readiness assessments, supplier evidence review and transition planning',
+        },
+        {
           title: 'Cloud Infrastructure',
           url: '/services/cloud-infrastructure',
           description: 'Scalable cloud solutions and infrastructure management',
