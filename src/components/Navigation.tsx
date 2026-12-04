@@ -37,6 +37,11 @@ const serviceColumns: NavColumn[] = [
     heading: 'Intelligence and management',
     items: [
       {
+        label: 'Quant Safe · Quantum Readiness',
+        href: '/services/quantum-readiness',
+        description: 'Specialist assessment and transition planning.',
+      },
+      {
         label: 'Responsible AI',
         href: '/services/responsible-ai',
         description: 'Adopt AI with oversight and evidence.',
