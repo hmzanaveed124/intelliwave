@@ -1,3 +1,4 @@
+import { quantSafeService } from './quantSafe';
 import {
   BarChart3,
   Bot,
@@ -56,6 +57,9 @@ export type CatalogEntry = {
   relatedSolutions?: RelatedLink[];
   faqs?: Faq[];
   complianceNote?: string;
+  deliveryStages?: { title: string; description: string }[];
+  secondaryCta?: { label: string; href: string };
+  enquiryType?: string;
 };
 
 // A shared four-stage delivery model used across every service page.
@@ -1052,6 +1056,7 @@ export const services: CatalogEntry[] = [
         'managed technology services, IT for wealth management, application support, ongoing software maintenance, technology partner',
     },
   },
+  quantSafeService,
 ];
 
 // Solutions describe what the client needs fixed.
