@@ -23,6 +23,7 @@ export const Footer = () => {
               <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-black/35">Navigate</p>
               <div className="mt-4 grid gap-3 text-sm text-black/58">
                 <a href="/#services" className="hover:text-black">Services</a>
+                <a href="/services/quantum-readiness" className="hover:text-black">Quant Safe</a>
                 <a href="/#approach" className="hover:text-black">Approach</a>
                 <a href="/#about" className="hover:text-black">About</a>
                 <a href="/#contact" className="hover:text-black">Contact</a>
