@@ -111,9 +111,10 @@ export const DetailPage = ({ entry, related }: DetailPageProps) => {
                     {entry.intro}
                   </p>
 
-                  <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <ContactForm
                       formspreeId="mjkazjpv"
+                      enquiryType={entry.enquiryType}
                       trigger={
                         <Button
                           size="lg"
@@ -130,7 +131,13 @@ export const DetailPage = ({ entry, related }: DetailPageProps) => {
                       variant="outline"
                       className="h-14 rounded-xl border-black/15 bg-white/40 px-7 text-base hover:bg-white"
                     >
-                      <a href={indexHref}>{isService ? 'All services' : 'All solutions'}</a>
+                      <a
+                        href={entry.secondaryCta?.href ?? indexHref}
+                        target={entry.secondaryCta ? '_blank' : undefined}
+                        rel={entry.secondaryCta ? 'noopener noreferrer' : undefined}
+                      >
+                        {entry.secondaryCta?.label ?? (isService ? 'All services' : 'All solutions')}
+                      </a>
                     </Button>
                   </div>
                 </div>
@@ -269,7 +276,7 @@ export const DetailPage = ({ entry, related }: DetailPageProps) => {
                 </div>
 
                 <div className="mt-12 grid gap-px overflow-hidden rounded-[26px] border border-black/10 bg-black/10 md:grid-cols-2 lg:grid-cols-4">
-                  {deliveryStages.map((stage, index) => (
+                  {(entry.deliveryStages ?? deliveryStages).map((stage, index) => (
                     <div key={stage.title} className="bg-[#f7f6f3] p-7 sm:p-8 lg:min-h-[240px]">
                       <span className="text-xs font-medium tracking-[0.16em] text-black/35">
                         Step 0{index + 1}
@@ -292,7 +299,7 @@ export const DetailPage = ({ entry, related }: DetailPageProps) => {
                 <div className="lg:sticky lg:top-28 lg:self-start">
                   <p className="section-kicker text-white/45">Outcomes</p>
                   <h2 className="font-editorial mt-5 max-w-xl text-3xl font-normal leading-[1.02] tracking-[-0.04em] sm:text-4xl lg:text-5xl">
-                    What changes after implementation.
+                    {entry.deliveryStages ? 'What your assessment delivers.' : 'What changes after implementation.'}
                   </h2>
                 </div>
                 <ul className="border-t border-white/15">
@@ -395,6 +402,7 @@ export const DetailPage = ({ entry, related }: DetailPageProps) => {
                 </div>
                 <ContactForm
                   formspreeId="mjkazjpv"
+                  enquiryType={entry.enquiryType}
                   trigger={
                     <Button
                       size="lg"
