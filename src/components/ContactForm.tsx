@@ -24,22 +24,26 @@ import { ArrowRight } from 'lucide-react';
 interface ContactFormProps {
   trigger?: React.ReactNode;
   formspreeId?: string;
+  enquiryType?: string;
 }
 
 export const ContactForm = ({
   trigger,
   formspreeId = 'YOUR_FORMSPREE_ID',
+  enquiryType = 'Technology review',
 }: ContactFormProps) => {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
 
+  const isQuantSafe = enquiryType === 'Quant Safe readiness assessment';
+  const initialPriority = isQuantSafe ? 'quantum-readiness' : '';
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     company: '',
     role: '',
-    priority: '',
+    priority: initialPriority,
     message: '',
   });
 
@@ -62,7 +66,7 @@ export const ContactForm = ({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...formData,
-          enquiryType: 'Technology review',
+          enquiryType,
         }),
       });
 
@@ -79,7 +83,7 @@ export const ContactForm = ({
         email: '',
         company: '',
         role: '',
-        priority: '',
+        priority: initialPriority,
         message: '',
       });
       setOpen(false);
@@ -107,13 +111,15 @@ export const ContactForm = ({
       <DialogContent className="max-h-[92vh] overflow-y-auto rounded-[24px] border-black/10 bg-[#f8f7f4] p-6 sm:max-w-[680px] sm:p-8">
         <DialogHeader>
           <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-primary">
-            Technology review
+            {enquiryType}
           </p>
           <DialogTitle className="font-editorial pt-2 text-4xl font-normal tracking-[-0.035em] text-[#242422] sm:text-5xl">
-            Tell us where the firm is feeling friction.
+            {isQuantSafe ? 'Discuss your quantum readiness.' : 'Tell us where the firm is feeling friction.'}
           </DialogTitle>
           <DialogDescription className="pt-2 text-base leading-7 text-black/52">
-            Share enough context for us to understand the operating challenge. We will respond with a practical next step rather than a generic sales deck.
+            {isQuantSafe
+              ? 'Tell us about the systems and suppliers you want to assess. We will discuss the scope, available evidence and practical next steps.'
+              : 'Share enough context for us to understand the operating challenge. We will respond with a practical next step rather than a generic sales deck.'}
           </DialogDescription>
         </DialogHeader>
 
@@ -190,6 +196,7 @@ export const ContactForm = ({
                 <SelectItem value="systems-integration">Connecting fragmented systems</SelectItem>
                 <SelectItem value="ai-adoption">Introducing AI with appropriate control</SelectItem>
                 <SelectItem value="technology-roadmap">Defining a technology roadmap</SelectItem>
+                <SelectItem value="quantum-readiness">Post-quantum readiness assessment</SelectItem>
                 <SelectItem value="other">Something else</SelectItem>
               </SelectContent>
             </Select>
@@ -223,7 +230,7 @@ export const ContactForm = ({
               disabled={loading}
               className="h-12 rounded-xl bg-primary px-6 text-white hover:bg-primary-hover"
             >
-              {loading ? 'Sending request…' : 'Request review'}
+              {loading ? 'Sending request…' : isQuantSafe ? 'Request assessment discussion' : 'Request review'}
               {!loading && <ArrowRight className="ml-2 h-4 w-4" />}
             </Button>
           </div>
