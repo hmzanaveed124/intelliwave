@@ -403,6 +403,24 @@ const Index = () => {
             </div>
           </section>
 
+          <section aria-labelledby="quant-safe-title" className="bg-[#f7f6f3] px-4 pb-24 sm:px-6 lg:px-10 lg:pb-32">
+            <div className="mx-auto grid max-w-[1500px] gap-8 rounded-[26px] border border-black/10 bg-white p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center lg:p-12">
+              <div>
+                <p className="section-kicker">Specialist service · Quant Safe by Intelliwave</p>
+                <h2 id="quant-safe-title" className="font-editorial mt-5 text-4xl font-normal leading-[1.02] tracking-[-0.035em] sm:text-5xl">
+                  A practical path to post-quantum readiness.
+                </h2>
+                <p className="mt-6 max-w-3xl leading-8 text-black/54">
+                  Understand your cryptographic dependencies, review supplier evidence and build a prioritised transition plan for your wealth-management systems.
+                </p>
+                <p className="mt-4 text-sm text-black/45">Scoped assessment · Human review · Owned actions</p>
+              </div>
+              <Button asChild size="lg" className="h-auto min-h-14 w-full whitespace-normal rounded-xl bg-primary px-7 py-4 text-base text-white hover:bg-primary-hover lg:w-auto">
+                <a href="/services/quantum-readiness">Explore Quant Safe<ArrowRight className="ml-2 h-4 w-4 shrink-0" /></a>
+              </Button>
+            </div>
+          </section>
+
           <section id="approach" className="bg-[#242422] px-4 py-24 text-white sm:px-6 lg:px-10 lg:py-32">
             <div className="mx-auto max-w-[1500px]">
               <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
