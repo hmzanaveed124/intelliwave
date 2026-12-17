@@ -2,6 +2,7 @@ import { PageLayout } from '@/components/PageLayout';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Link } from 'lucide-react';
+import { services, solutions } from '@/data/catalog';
 
 export default function Sitemap() {
   const siteStructure = [
@@ -17,35 +18,17 @@ export default function Sitemap() {
         {
           title: 'Solutions',
           url: '/solutions',
-          description: 'Overview of all our technology solutions',
+          description: 'Managed AI workflows for your business',
         },
       ],
     },
     {
-      category: 'Services',
-      pages: [
-        {
-          title: 'Cloud Infrastructure',
-          url: '/services/cloud-infrastructure',
-          description: 'Scalable cloud solutions and infrastructure management',
-        },
-        {
-          title: 'Cybersecurity',
-          url: '/services/cybersecurity',
-          description: 'Comprehensive security solutions and threat protection',
-        },
-        {
-          title: 'Digital Transformation',
-          url: '/services/digital-transformation',
-          description: 'Modernizing business processes and technology adoption',
-        },
-        {
-          title: 'AI & Automation',
-          url: '/services/ai-automation',
-          description:
-            'Artificial intelligence and process automation solutions',
-        },
-      ],
+      category: 'Managed AI Services',
+      pages: services.map(entry => ({ title: entry.title, url: `/services/${entry.slug}`, description: entry.intro })),
+    },
+    {
+      category: 'AI Workflows',
+      pages: solutions.slice(0, 3).map(entry => ({ title: entry.title, url: `/solutions/${entry.slug}`, description: entry.intro })),
     },
     {
       category: 'Company',

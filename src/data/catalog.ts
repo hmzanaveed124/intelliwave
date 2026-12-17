@@ -9,6 +9,7 @@ import {
   MonitorSmartphone,
   Repeat,
   ServerCog,
+  ScanSearch,
   ShieldCheck,
   UserPlus,
   Workflow,
@@ -78,12 +79,12 @@ export const deliveryStages: { title: string; description: string }[] = [
   {
     title: 'Measure & improve',
     description:
-      'We track the outcomes agreed at the start and keep refining until the change holds without us.',
+      'We monitor output quality and failures, maintain integrations and improve the service against the outcomes agreed with you.',
   },
 ];
 
 // Services describe our capabilities.
-export const services: CatalogEntry[] = [
+const specialistServices: CatalogEntry[] = [
   {
     slug: 'digital-growth',
     kind: 'Service',
@@ -1055,7 +1056,7 @@ export const services: CatalogEntry[] = [
 ];
 
 // Solutions describe what the client needs fixed.
-export const solutions: CatalogEntry[] = [
+const specialistSolutions: CatalogEntry[] = [
   {
     slug: 'client-onboarding',
     kind: 'Solution',
@@ -1442,5 +1443,87 @@ export const solutions: CatalogEntry[] = [
   },
 ];
 
-export const servicesBySlug = new Map(services.map((entry) => [entry.slug, entry]));
+
+const managedFaqs: Faq[] = [
+  { question: 'What does managed mean?', answer: 'We build and connect the workflow, then look after monitoring, integration maintenance, output reviews and agreed improvements. Your service agreement sets out support hours, response times and responsibilities.' },
+  { question: 'How is the service priced?', answer: 'We agree a scoped setup fee followed by a monthly management fee. The proposal separates implementation, management, third-party subscriptions and usage allowances, including how overages are approved. The price depends on workflow complexity and volume.' },
+  { question: 'Can you use our existing tools?', answer: 'Where supported integrations or APIs are available, yes. We check access, permissions and practical limitations during discovery before committing to a scope.' },
+  { question: 'What happens when AI is unsure or something fails?', answer: 'We define approval rules, exception alerts and a human handover with you. High-impact actions can require approval. AI can make mistakes, so testing and ongoing review are part of the service.' },
+];
+function managedEntry(slug: string, title: string, icon: LucideIcon, intro: string, capabilities: Capability[], outcomes: string[], kind: 'Service' | 'Solution' = 'Service'): CatalogEntry {
+  return {
+    slug, title, icon, kind, eyebrow: kind === 'Service' ? 'Managed AI service' : 'Practical AI workflow', intro,
+    pointOfView: 'A useful workflow needs someone to keep it working. We take care of the build, connections and ongoing management, with your team in control.',
+    overview: intro,
+    capabilities, outcomes,
+    engagements: kind === 'Service' ? [
+      { name: 'Scope and setup', summary: 'An agreed project scope before implementation begins.', includes: ['Workflow mapping and success measures', 'Tool and data-access checks', 'Build, integration and scenario testing', 'Approval rules and team handover'] },
+      { name: 'Ongoing management', summary: 'A monthly service with responsibilities agreed up front.', includes: ['Failure monitoring and exception handling', 'Integration maintenance', 'Output-quality reviews', 'Performance reporting and agreed improvements'] },
+    ] : undefined,
+    faqs: managedFaqs,
+    cta: { title: 'Start with one workflow worth improving.', description: 'Tell us how it works today. We will scope a practical first step and explain setup, ongoing management and usage costs.', button: 'Book an AI workflow review' },
+    seo: { title: `${title} | Intelliwave Managed AI Services`, description: intro, keywords: `managed AI services UK, ${title.toLowerCase()}, business automation, AI workflow management` },
+  };
+}
+export const services: CatalogEntry[] = [
+  managedEntry('enquiry-follow-up', 'Enquiries & Follow-ups', Megaphone,
+    'Capture new enquiries, prepare useful replies and keep quote follow-ups moving. We build and manage a workflow around your inbox, website and CRM.', [
+      { title: 'Enquiry capture and routing', description: 'Collect contact details and job requirements, then assign the enquiry to the right person.' },
+      { title: 'Reply and booking assistance', description: 'Prepare replies using your approved information and offer available booking options where your calendar supports it.' },
+      { title: 'Quote follow-ups', description: 'Schedule agreed reminders, track responses and stop the sequence when a customer replies or opts out.' },
+    ], ['Less manual chasing', 'A clear owner for each enquiry', 'Visibility of enquiries awaiting a response']),
+  managedEntry('admin-automation', 'Admin & Operations', Workflow,
+    'Reduce repetitive inbox, document and CRM work with connected AI workflows that we monitor, maintain and improve for your team.', [
+      { title: 'Inbox and document handling', description: 'Classify messages and extract key details into a review queue, with exceptions sent to your team.' },
+      { title: 'CRM and task updates', description: 'Move approved information between connected tools and create tasks without repeated copy and paste.' },
+      { title: 'Reminders and handovers', description: 'Route work, flag overdue actions and keep owners informed as a task moves through the business.' },
+    ], ['Fewer repeated data-entry steps', 'Clearer handovers', 'An exception queue your team can act on']),
+  managedEntry('ai-assistants', 'AI Assistants & Knowledge', Bot,
+    'Give customers and colleagues answers grounded in your approved information. We build the assistant, connect the knowledge and manage it as the content changes.', [
+      { title: 'Customer support assistants', description: 'Answer routine questions from your approved service information and pass complex enquiries to a person.' },
+      { title: 'Internal knowledge search', description: 'Help staff find relevant policies, procedures and documents with source references where supported.' },
+      { title: 'Knowledge maintenance', description: 'Review unanswered questions, refresh agreed content and test responses as the service evolves.' },
+    ], ['Routine questions handled consistently', 'Less time searching for information', 'A clear path to human support']),
+  managedEntry('systems-integration', 'AI & Systems Integration', Database,
+    'Connect AI workflows to the business tools you already use. We handle data mapping, permissions, testing and ongoing maintenance of the agreed connections.', [
+      { title: 'Connect existing tools', description: 'Use supported APIs and integrations for your CRM, email, calendars and business systems.' },
+      { title: 'Control data movement', description: 'Agree the information each workflow needs and limit access to the appropriate people and systems.' },
+      { title: 'Maintain the connections', description: 'Monitor failed transfers, investigate exceptions and adapt agreed integrations when supported interfaces change.' },
+    ], ['Less re-keying between tools', 'Visible integration failures', 'A workflow built around your existing process']),
+  managedEntry('ai-workflow-review', 'AI Workflow Review', ScanSearch,
+    'Find a practical first use for AI in your business. We review a workflow, its tools and data, then propose a scoped build and ongoing service with clear success measures.', [
+      { title: 'Map the work', description: 'Understand the steps, volumes, delays and people involved in the process today.' },
+      { title: 'Check feasibility', description: 'Review tool access, data quality, approval needs and where AI is likely to help.' },
+      { title: 'Agree the first service', description: 'Receive a proposed scope, setup and management costs, usage assumptions and measures for evaluating results.' },
+    ], ['A concrete first workflow', 'Costs and responsibilities made clear', 'Success measures agreed before a build']),
+  managedEntry('managed-ai', 'Ongoing AI Management', ServerCog,
+    'Keep AI useful after launch. We take responsibility for the agreed monitoring, maintenance, quality reviews and improvements, with a named point of contact.', [
+      { title: 'Monitoring and support', description: 'Review failures and exception alerts under the support hours and response times in your agreement.' },
+      { title: 'Quality and cost reviews', description: 'Track output samples, usage and agreed performance measures to guide improvements.' },
+      { title: 'Change management', description: 'Test updates to prompts, content and integrations before making changes to the live workflow.' },
+    ], ['A named service owner', 'Regular visibility of results and usage', 'An agreed process for changes and support']),
+];
+export const solutions: CatalogEntry[] = [
+  managedEntry('trades-enquiry-follow-up', 'Enquiry follow-up for trades', Megaphone,
+    'For roofers, painters, carpenters and other trade businesses: capture job details from online enquiries, prepare a reply and keep outstanding quotes visible while you are on site.', [
+      { title: 'Collect job details', description: 'Capture the type of work, location and contact information needed for a useful first conversation.' },
+      { title: 'Prepare the next step', description: 'Draft a response or request missing details, with pricing and commitments left to your team.' },
+      { title: 'Follow up agreed quotes', description: 'Send approved reminders and pass replies to the person responsible for the job.' },
+    ], ['Enquiries organised in one workflow', 'Less evening administration', 'Outstanding quotes easier to track'], 'Solution'),
+  managedEntry('service-business-admin', 'Admin for service businesses', Workflow,
+    'Connect enquiries, appointments and follow-up tasks so your team can spend less time moving information between inboxes, calendars and spreadsheets.', [
+      { title: 'Route incoming work', description: 'Identify the request and assign it to the appropriate team member.' },
+      { title: 'Prepare and update records', description: 'Extract relevant details for review before updating supported business tools.' },
+      { title: 'Keep work moving', description: 'Create reminders for outstanding actions and surface exceptions for a person to resolve.' },
+    ], ['Fewer manual handovers', 'Less duplicate data entry', 'Clearer task ownership'], 'Solution'),
+  managedEntry('team-knowledge', 'Knowledge for growing teams', Bot,
+    'Help colleagues find answers in your approved documents and procedures, with a managed knowledge assistant and a clear route for questions it cannot answer.', [
+      { title: 'Find the right source', description: 'Search an agreed set of business documents with access appropriate to the user.' },
+      { title: 'Answer with context', description: 'Provide relevant source references and avoid guessing when the information is missing.' },
+      { title: 'Improve coverage', description: 'Review recurring unanswered questions and update agreed knowledge with your content owners.' },
+    ], ['Less time searching', 'More consistent answers', 'Visible gaps in business knowledge'], 'Solution'),
+  ...specialistSolutions,
+];
+// Retain existing links to specialist work without making it the company-wide proposition.
+export const servicesBySlug = new Map([...specialistServices, ...services].map((entry) => [entry.slug, entry]));
 export const solutionsBySlug = new Map(solutions.map((entry) => [entry.slug, entry]));

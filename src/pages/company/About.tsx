@@ -35,36 +35,22 @@ export default function About() {
         <div className="container mx-auto px-6 lg:px-8">
           <div className="max-w-3xl mx-auto mb-16">
             <h2 className="text-3xl font-bold mb-6">
-              From Building Solutions to Building Intelligence
+              AI that works. Managed for you.
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-              Founded in 2023, Intelliwave started by delivering custom web
-              applications for UK businesses. After building 50+ projects, we
-              noticed a pattern:
+              Intelliwave is a UK managed AI services company. We help businesses
+              put AI to work on enquiries, follow-ups, repetitive administration
+              and internal knowledge, using the tools their teams already rely on.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-              Every business was asking for the same intelligence layer—AI chat
-              support, cross-platform analytics, lightweight CRM. So we built
-              it.
+              We combine software engineering with ongoing service delivery.
+              That means mapping the process, building and testing the workflow,
+              then staying involved to monitor, maintain and improve it.
             </p>
             <div className="bg-accent/50 rounded-lg p-6 border-l-4 border-primary">
-              <h3 className="font-semibold text-lg mb-3">
-                Today, we offer both:
-              </h3>
-              <ul className="space-y-2 text-muted-foreground">
-                <li className="flex items-start">
-                  <span className="text-primary mr-2">•</span>
-                  <span>
-                    <strong>Custom Solutions</strong> (for unique needs)
-                  </span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-primary mr-2">•</span>
-                  <span>
-                    <strong>Intelligence Products</strong> (for common needs)
-                  </span>
-                </li>
-              </ul>
+              <h3 className="font-semibold text-lg mb-3">One accountable partner</h3>
+              <p className="text-muted-foreground">A scoped setup fee and a monthly management fee,
+              with agreed responsibilities, human approval points and clear measures of success.</p>
             </div>
           </div>
 
@@ -85,34 +71,17 @@ export default function About() {
             })}
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 mb-16">
-            <Card className="p-8 text-center">
-              <div className="text-4xl font-bold text-primary mb-2">2023</div>
-              <div className="text-muted-foreground">Founded</div>
-            </Card>
-            <Card className="p-8 text-center">
-              <div className="text-4xl font-bold text-primary mb-2">100%</div>
-              <div className="text-muted-foreground">Client Satisfaction</div>
-            </Card>
-            <Card className="p-8 text-center">
-              <div className="text-4xl font-bold text-primary mb-2">24/7</div>
-              <div className="text-muted-foreground">Support Available</div>
-            </Card>
-          </div>
-
           <div className="bg-accent rounded-sm p-8 lg:p-12">
-            <h2 className="text-2xl font-bold mb-4">Our Team</h2>
+            <h2 className="text-2xl font-bold mb-4">How we work</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Our team consists of experienced web developers, UI/UX designers,
-              and digital marketing specialists. We combine technical expertise
-              with business acumen to create websites that not only look great
-              but drive real results for your business.
+              We start with a specific task worth improving and check the tools,
+              data and people involved. The build includes realistic testing,
+              exception handling and a clear route to a person when needed.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Based in London, UK, we understand the unique needs of British
-              businesses and work within GMT timezone to ensure seamless
-              communication. We're committed to continuous learning and staying
-              current with the latest web technologies and best practices.
+              Based in the UK, we work with trade and service businesses,
+              growing teams and professional firms. Support hours, response times,
+              usage and improvements are agreed for each service.
             </p>
           </div>
         </div>
