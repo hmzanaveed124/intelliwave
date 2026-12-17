@@ -38,7 +38,7 @@ export const Navigation = () => {
   const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
-  const menuIsOpen = openDropdown !== null;
+  const menuIsOpen = menuOpen || openDropdown !== null;
 
   const closeOnLeave = (label: string) => {
     setOpenDropdown((current) => (current === label ? null : current));
@@ -51,7 +51,7 @@ export const Navigation = () => {
           'mx-auto max-w-[1600px] rounded-[22px] border px-5 transition-[background-color,box-shadow,border-color,backdrop-filter] duration-200 sm:px-7',
           menuIsOpen
             ? 'border-black/10 bg-[#f7f6f3] shadow-[0_18px_50px_rgba(27,27,25,0.12)] backdrop-blur-none'
-            : 'border-black/5 bg-white/92 shadow-[0_10px_35px_rgba(27,27,25,0.05)] backdrop-blur-xl',
+            : 'border-black/5 bg-white/[0.92] shadow-[0_10px_35px_rgba(27,27,25,0.05)] backdrop-blur-xl',
         )}
       >
         <div className="flex h-[78px] items-center justify-between gap-5">
