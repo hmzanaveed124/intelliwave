@@ -12,10 +12,10 @@ interface SEOProps {
 }
 
 export const SEO = ({
-  title = 'Intelliwave | Technology for Wealth Management',
-  description = 'Intelliwave helps wealth-management firms modernise client experiences, automate operational workflows and integrate AI securely across their business.',
+  title = 'Intelliwave | Managed AI Services for UK Businesses',
+  description = 'AI workflows built, run and improved for your business. Intelliwave manages enquiry handling, follow-ups, admin automation and knowledge assistants.',
   keywords = 'wealth management technology, wealthtech consulting, financial services software, workflow automation, AI for wealth management, client portal development',
-  image = 'https://www.intelliwave.co/og-image.jpg',
+  image = 'https://www.intelliwave.co/images/managed-ai-social.jpg',
   url = 'https://www.intelliwave.co',
   type = 'website',
   structuredData,
@@ -96,25 +96,25 @@ export const SEO = ({
 // Predefined SEO configurations for common pages
 export const seoConfigs = {
   home: {
-    title: 'Intelliwave | Technology for Wealth Management',
+    title: 'Intelliwave | Managed AI Services for UK Businesses',
     description:
-      'Intelliwave helps wealth-management firms modernise client experiences, automate operational workflows and integrate AI securely across their business.',
+      'AI workflows built, run and improved for your business. Intelliwave manages enquiry handling, follow-ups, admin automation and knowledge assistants.',
     keywords:
       'wealth management technology, wealthtech consulting, financial services software, workflow automation, AI for wealth management, client portal development',
     url: '/',
   },
   pricing: {
-    title: 'Web Development Pricing - Fixed Prices from £1,799 | Intelliwave',
+    title: 'Managed AI Service Pricing | Intelliwave',
     description:
-      'Transparent web development pricing for UK businesses. Fixed prices from £1,799 for websites, £4,799 for web applications. No hidden costs, 6-week delivery guarantee.',
+      'Scoped setup and monthly management fees for AI workflows, with usage and support agreed before work begins.',
     keywords:
       'web development pricing, website cost UK, custom web application pricing, business website prices, web development quotes, fixed price web development',
     url: '/pricing',
   },
   about: {
-    title: 'About Intelliwave - UK Web Development Company | Expert Developers',
+    title: 'About Intelliwave | Managed AI Services',
     description:
-      'Learn about Intelliwave, a UK-based web development company specializing in custom web applications, business websites, and digital transformation solutions.',
+      'Intelliwave builds, runs and improves managed AI workflows for UK businesses.',
     keywords:
       'about intelliwave, UK web development company, web developers UK, custom software development team, digital transformation experts',
     url: '/company/about',

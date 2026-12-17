@@ -16,62 +16,65 @@ import { ContactForm } from '@/components/ContactForm';
 import { Footer } from '@/components/Footer';
 import { Navigation } from '@/components/Navigation';
 import { SEO } from '@/components/SEO';
-import heroInterior from '@/assets/hero-interior.png';
+const heroInterior = '/images/managed-ai-team.webp';
 
 const capabilities = [
   {
     icon: Layers3,
     number: '01',
-    title: 'Digital client experiences',
+    href: '/services/enquiry-follow-up',
+    title: 'Enquiries and follow-ups',
     description:
-      'Premium portals, onboarding journeys and advisor tools that make complex financial relationships feel simple and considered.',
-    outcomes: ['Client portals', 'Digital onboarding', 'Advisor workspaces'],
+      'Respond to new enquiries, capture the details that matter and keep follow-ups moving. We build and manage the workflow around your business.',
+    outcomes: ['Enquiry capture', 'Booking assistance', 'Quote follow-ups'],
   },
   {
     icon: Workflow,
     number: '02',
-    title: 'Workflow and operations automation',
+    href: '/services/admin-automation',
+    title: 'Admin and operations',
     description:
-      'Connected workflows that remove repetitive administration, improve handovers and create a dependable operating trail.',
-    outcomes: ['Process automation', 'System orchestration', 'Operational dashboards'],
+      'Give repetitive work a dependable process. We connect your inbox, CRM and business tools, then monitor and maintain the automations for you.',
+    outcomes: ['Inbox and document handling', 'CRM updates', 'Task routing and reminders'],
   },
   {
     icon: CircuitBoard,
     number: '03',
-    title: 'AI and systems integration',
+    href: '/services/ai-assistants',
+    title: 'Knowledge and AI assistants',
     description:
-      'Practical AI integrated into the systems your team already uses, with human review, traceability and control designed in.',
-    outcomes: ['AI-assisted workflows', 'Data integration', 'Secure internal tools'],
+      'Help your team find answers in your own documents and handle routine questions. We keep the knowledge current and route uncertain answers to a person.',
+    outcomes: ['Internal knowledge search', 'Customer support assistants', 'Human review and handover'],
   },
 ];
 
 const reviewStages = [
   {
     number: '01',
-    title: 'Map the operating model',
+    title: 'Find one valuable workflow',
     description:
-      'We trace how client, advisor, compliance and operations work actually moves through the firm.',
+      'We map the work, establish a baseline and agree what success means: faster responses, fewer manual steps or better follow-through.',
   },
   {
     number: '02',
-    title: 'Find the friction',
+    title: 'Build, connect and test',
     description:
-      'We identify duplicated effort, fragmented data, weak handovers and technology that no longer supports the business.',
+      'We configure the AI, connect your existing tools and test real scenarios with your team before putting the workflow into service.',
   },
   {
     number: '03',
-    title: 'Prioritise the roadmap',
+    title: 'Run it and keep improving',
     description:
-      'You receive a focused sequence of improvements, from immediate workflow fixes to larger platform opportunities.',
+      'We monitor failures, maintain integrations, review output quality and report on the measures agreed with you. Support and response times are set in your service agreement.',
   },
 ];
 
 const principles = [
   {
     icon: ShieldCheck,
-    title: 'Regulated by design',
+    title: 'Human oversight',
     description:
-      'Security, auditability and appropriate human oversight are considered from the first workflow diagram.',
+      'You agree what AI can do, what needs approval and when a person takes over before the workflow goes live.',
   },
   {
     icon: Network,
@@ -81,15 +84,15 @@ const principles = [
   },
   {
     icon: FileCheck2,
-    title: 'Built for evidence',
+    title: 'Visible performance',
     description:
-      'Important actions, decisions and approvals can be reconstructed rather than inferred after the fact.',
+      'We track response times, exceptions and agreed outcomes so you can see how the service is performing.',
   },
   {
     icon: LockKeyhole,
-    title: 'Controlled intelligence',
+    title: 'Ongoing ownership',
     description:
-      'AI supports teams without becoming an opaque replacement for policy, judgement or accountability.',
+      'A named point of contact looks after the workflow, handles changes and keeps it useful as your business evolves.',
   },
 ];
 
@@ -100,25 +103,25 @@ const Index = () => {
     name: 'Intelliwave',
     url: 'https://www.intelliwave.co',
     description:
-      'A specialist technology partner for wealth-management firms, delivering digital client experiences, workflow automation, AI and systems integration.',
+      'A UK managed AI services company. We build, run and improve AI workflows for enquiries, follow-ups, admin and knowledge.',
     areaServed: {
       '@type': 'Country',
       name: 'United Kingdom',
     },
     serviceType: [
-      'Wealth management technology consulting',
-      'Digital client experience development',
+      'Managed AI services',
+      'AI enquiry and follow-up services',
       'Workflow automation',
-      'AI and systems integration',
+      'AI assistants and systems integration',
     ],
   };
 
   return (
     <>
       <SEO
-        title="Intelliwave | Technology for Wealth Management"
-        description="Intelliwave helps wealth-management firms modernise client experiences, automate operational workflows and integrate AI securely across their business."
-        keywords="wealth management technology, wealthtech consulting, financial services software, wealth management automation, AI for wealth management, client portal development"
+        title="Intelliwave | Managed AI Services for UK Businesses"
+        description="AI workflows built, run and improved for your business. Intelliwave manages enquiry handling, follow-ups, admin automation and knowledge assistants."
+        keywords="managed AI services UK, AI automation services, managed AI assistants, business process automation, AI for small businesses"
         url="/"
         structuredData={structuredData}
       />
@@ -134,18 +137,18 @@ const Index = () => {
                 <div>
                   <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-black/10 bg-white/70 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.22em] text-black/60 backdrop-blur">
                     <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                    Technology for wealth management
+                    Managed AI services
                   </div>
 
                   <h1 className="font-editorial text-[clamp(3rem,6.2vw,7rem)] font-normal leading-[0.88] tracking-[-0.055em] text-[#252524]">
-                    Modern wealth management,
-                    <span className="block text-primary">engineered.</span>
+                    AI that works.
+                    <span className="block text-primary">Managed for you.</span>
                   </h1>
 
                   <p className="mt-9 max-w-xl text-lg leading-8 text-black/58 sm:text-xl">
-                    Intelliwave helps wealth-management firms modernise client
-                    experiences, automate operational workflows and integrate AI
-                    securely across their business.
+                    We build, run and improve AI workflows that handle enquiries,
+                    follow up quotes and take repetitive admin off your team.
+                    Your tools, your process, one accountable partner.
                   </p>
 
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -156,7 +159,7 @@ const Index = () => {
                           size="lg"
                           className="h-14 rounded-xl bg-primary px-7 text-base text-white shadow-none hover:bg-primary-hover"
                         >
-                          Request a technology review
+                          Book an AI workflow review
                           <ArrowRight className="ml-2 h-4 w-4" />
                         </Button>
                       }
@@ -175,7 +178,7 @@ const Index = () => {
                 <div className="relative overflow-hidden rounded-[26px] border border-black/10 shadow-[0_28px_90px_rgba(34,29,22,0.11)]">
                   <img
                     src={heroInterior}
-                    alt="A refined modern interior representing premium wealth management"
+                    alt="Illustrative scene of two colleagues reviewing work together in a warm modern office"
                     className="aspect-[4/3] w-full object-cover sm:aspect-[5/4] lg:aspect-auto lg:min-h-[480px] lg:h-full"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-black/[0.03]" />
@@ -191,7 +194,7 @@ const Index = () => {
                       <span className="h-2.5 w-2.5 rounded-full bg-black/10" />
                     </div>
                     <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-black/45">
-                      Client operating layer
+                      Example managed workflow
                     </span>
                   </div>
 
@@ -201,10 +204,10 @@ const Index = () => {
                         <span className="grid h-8 w-8 place-items-center rounded-full bg-primary/90">
                           <Sparkles className="h-4 w-4" />
                         </span>
-                        <span className="text-sm font-medium">Northfield</span>
+                        <span className="text-sm font-medium">Service desk</span>
                       </div>
                       <div className="space-y-2 text-xs text-white/50">
-                        {['Overview', 'Households', 'Workflows', 'Reviews', 'Documents'].map(
+                        {['Overview', 'Enquiries', 'Workflows', 'Approvals', 'Documents'].map(
                           (item, index) => (
                             <div
                               key={item}
@@ -219,11 +222,11 @@ const Index = () => {
                       </div>
                       <div className="mt-32 rounded-xl border border-white/10 bg-white/5 p-3">
                         <p className="text-[10px] uppercase tracking-[0.18em] text-white/40">
-                          Review status
+                          Service status
                         </p>
                         <div className="mt-3 flex items-center gap-2 text-xs text-white/75">
                           <span className="h-1.5 w-1.5 rounded-full bg-[#6be26b]" />
-                          18 on track
+                          Human handover ready
                         </div>
                       </div>
                     </aside>
@@ -232,26 +235,26 @@ const Index = () => {
                       <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                         <div>
                           <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-black/40">
-                            Household overview
+                            Enquiry to follow-up
                           </p>
                           <h2 className="font-editorial mt-2 text-4xl font-normal tracking-[-0.035em]">
-                            The Harrison Family
+                            Every enquiry, followed through
                           </h2>
                           <p className="mt-2 text-sm text-black/45">
-                            Review meeting · 18 September
+                            Illustrative workflow · not live customer data
                           </p>
                         </div>
                         <div className="rounded-full border border-black/10 bg-white/70 px-3 py-2 text-xs text-black/55">
                           <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[#55b955]" />
-                          Ready for advisor review
+                          Ready for team review
                         </div>
                       </div>
 
                       <div className="mt-8 grid gap-4 sm:grid-cols-3">
                         {[
-                          ['Assets reviewed', '£2.84m'],
-                          ['Open actions', '06'],
-                          ['Evidence captured', '94%'],
+                          ['New enquiry', 'Captured'],
+                          ['Reply draft', 'Prepared'],
+                          ['Next step', 'Assigned'],
                         ].map(([label, value]) => (
                           <div
                             key={label}
@@ -270,18 +273,18 @@ const Index = () => {
                       <div className="mt-4 rounded-2xl border border-black/10 bg-white/70 p-5">
                         <div className="mb-5 flex items-center justify-between">
                           <div>
-                            <p className="text-sm font-medium">Review workflow</p>
+                            <p className="text-sm font-medium">Enquiry workflow</p>
                             <p className="mt-1 text-xs text-black/42">
-                              One connected trail across advisor, operations and compliance
+                              Connected to your inbox, calendar and CRM
                             </p>
                           </div>
                           <ScanSearch className="h-5 w-5 text-primary" />
                         </div>
                         <div className="grid gap-3 sm:grid-cols-3">
                           {[
-                            ['Meeting captured', 'Complete'],
-                            ['Actions assigned', '6 owners'],
-                            ['Supervisory check', 'In review'],
+                            ['Enquiry captured', 'Details saved'],
+                            ['Reply prepared', 'For approval'],
+                            ['Follow-up scheduled', 'Owner assigned'],
                           ].map(([label, value], index) => (
                             <div key={label} className="relative rounded-xl bg-[#efede8] p-4">
                               <div className="mb-6 flex items-center justify-between">
@@ -305,13 +308,13 @@ const Index = () => {
                   <div className="relative flex h-full flex-col justify-between">
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] uppercase tracking-[0.22em] text-white/50">
-                        Regulated by design
+                        Human oversight
                       </span>
                       <ShieldCheck className="h-5 w-5 text-primary" />
                     </div>
                     <div className="max-w-md">
                       <p className="font-editorial text-3xl font-normal leading-tight tracking-[-0.03em] sm:text-4xl">
-                        Technology that strengthens the operating model, not just the interface.
+                        Built around your work. Looked after by us.
                       </p>
                     </div>
                   </div>
@@ -321,15 +324,15 @@ const Index = () => {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-[10px] uppercase tracking-[0.2em] text-white/45">
-                        Operational intelligence
+                        Managed from day one
                       </p>
-                      <p className="font-editorial mt-2 text-4xl tracking-[-0.04em]">
-                        42%
+                      <p className="font-editorial mt-2 text-3xl tracking-[-0.04em]">
+                        Build. Run. Improve.
                       </p>
-                      <p className="mt-1 text-xs text-[#69dd69]">Less manual handoff time</p>
+                      <p className="mt-1 text-xs text-[#69dd69]">One partner across the service lifecycle</p>
                     </div>
                     <span className="rounded-full border border-white/10 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-white/55">
-                      Illustrative
+                      Our approach
                     </span>
                   </div>
                   <svg
@@ -361,13 +364,13 @@ const Index = () => {
             <div className="mx-auto max-w-[1500px]">
               <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
                 <div>
-                  <p className="section-kicker">What we engineer</p>
+                  <p className="section-kicker">What we manage</p>
                   <h2 className="font-editorial mt-5 max-w-xl text-5xl font-normal leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
-                    One partner across the wealth technology stack.
+                    Less busywork. More follow-through.
                   </h2>
                 </div>
                 <p className="max-w-2xl text-lg leading-8 text-black/55 lg:justify-self-end">
-                  The most valuable work often sits between systems: the point where a client journey, an internal process and a regulatory obligation have to operate as one. That is where Intelliwave focuses.
+                  For trades and service businesses, growing teams and professional firms. We start with one workflow that matters, connect the tools you already use and take responsibility for keeping it running.
                 </p>
               </div>
 
@@ -385,7 +388,7 @@ const Index = () => {
                         </span>
                       </div>
                       <h3 className="font-editorial mt-16 text-4xl font-normal leading-[1.02] tracking-[-0.035em]">
-                        {capability.title}
+                        <a href={capability.href} className="transition-colors hover:text-primary">{capability.title}</a>
                       </h3>
                       <p className="mt-6 leading-7 text-black/54">{capability.description}</p>
                       <div className="mt-10 border-t border-black/10 pt-6">
@@ -407,12 +410,12 @@ const Index = () => {
             <div className="mx-auto max-w-[1500px]">
               <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
                 <div className="lg:sticky lg:top-28 lg:self-start">
-                  <p className="section-kicker text-white/45">Technology review</p>
+                  <p className="section-kicker text-white/45">How the service works</p>
                   <h2 className="font-editorial mt-5 max-w-xl text-5xl font-normal leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
-                    Start with the operating model, not a software pitch.
+                    From first workflow to ongoing service.
                   </h2>
                   <p className="mt-7 max-w-xl text-lg leading-8 text-white/55">
-                    A focused review gives leadership a clear view of where technology is supporting growth, where it is creating risk and what should happen next.
+                    Start with a focused workflow review. We then agree a scoped setup fee and a monthly management fee, with usage, support and responsibilities made clear before work begins.
                   </p>
                 </div>
 
@@ -439,7 +442,7 @@ const Index = () => {
                           size="lg"
                           className="h-14 rounded-xl bg-primary px-7 text-base text-white hover:bg-primary-hover"
                         >
-                          Request your technology review
+                          Book your AI workflow review
                           <ArrowRight className="ml-2 h-4 w-4" />
                         </Button>
                       }
@@ -457,17 +460,17 @@ const Index = () => {
                   <div className="rounded-[22px] bg-[#f7f5f0] p-6 sm:p-9">
                     <div className="flex items-center justify-between border-b border-black/10 pb-5">
                       <div>
-                        <p className="text-[10px] uppercase tracking-[0.2em] text-black/40">Transformation map</p>
-                        <p className="font-editorial mt-2 text-3xl tracking-[-0.03em]">From fragmented to connected</p>
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-black/40">Service lifecycle</p>
+                        <p className="font-editorial mt-2 text-3xl tracking-[-0.03em]">From setup to steady improvement</p>
                       </div>
                       <Network className="h-6 w-6 text-primary" />
                     </div>
                     <div className="mt-7 space-y-4">
                       {[
-                        ['Client experience', 'Portal, onboarding and communication'],
-                        ['Core operations', 'Reviews, tasks and approvals'],
-                        ['Data and intelligence', 'Connected context with controlled AI'],
-                        ['Evidence layer', 'Traceable activity and supervisory visibility'],
+                        ['Discover', 'Map the workflow and agree success measures'],
+                        ['Build', 'Connect tools, test outputs and set approval rules'],
+                        ['Manage', 'Monitor failures, maintain connections and support your team'],
+                        ['Improve', 'Review results and refine the workflow together'],
                       ].map(([title, detail], index) => (
                         <div key={title} className="grid gap-4 rounded-2xl border border-black/10 bg-white/70 p-4 sm:grid-cols-[42px_1fr] sm:items-center">
                           <span className="grid h-10 w-10 place-items-center rounded-full bg-[#222220] text-xs text-white">0{index + 1}</span>
@@ -484,16 +487,16 @@ const Index = () => {
                 <div className="lg:pl-12">
                   <p className="section-kicker">About Intelliwave</p>
                   <h2 className="font-editorial mt-5 text-5xl font-normal leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
-                    Specialist technology thinking for a relationship-led industry.
+                    Your AI service, with someone accountable.
                   </h2>
                   <p className="mt-7 text-lg leading-8 text-black/56">
-                    Wealth management is not a generic software market. Technology has to support trust, judgement, service quality and regulatory accountability at the same time.
+                    Useful AI needs more than a one-off build. It needs reliable connections, current information, clear limits and someone who notices when things need attention.
                   </p>
                   <p className="mt-5 text-lg leading-8 text-black/56">
-                    Intelliwave combines product engineering with operational analysis to build systems that fit how wealth firms actually work.
+                    Intelliwave combines software engineering with ongoing service delivery. We build around how your team works, then stay involved to monitor, maintain and improve what we put in place.
                   </p>
                   <div className="mt-9 flex flex-wrap gap-3">
-                    {['UK-based', 'Senior engineering', 'Wealth-sector focus', 'AI-native delivery'].map((item) => (
+                    {['UK-based', 'Built around your tools', 'Human oversight', 'Ongoing management'].map((item) => (
                       <span key={item} className="rounded-full border border-black/10 bg-white/55 px-4 py-2 text-sm text-black/58">
                         {item}
                       </span>
@@ -509,7 +512,7 @@ const Index = () => {
               <div className="max-w-3xl">
                 <p className="section-kicker">Delivery principles</p>
                 <h2 className="font-editorial mt-5 text-5xl font-normal leading-[0.98] tracking-[-0.045em] sm:text-6xl">
-                  Modernisation without losing control.
+                  Practical AI. Clear accountability.
                 </h2>
               </div>
               <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -533,10 +536,10 @@ const Index = () => {
                 <div>
                   <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/65">Start with clarity</p>
                   <h2 className="font-editorial mt-5 max-w-4xl text-5xl font-normal leading-[0.93] tracking-[-0.045em] sm:text-6xl lg:text-8xl">
-                    See where technology can move your firm forward.
+                    Which task would you hand over first?
                   </h2>
                   <p className="mt-7 max-w-2xl text-lg leading-8 text-white/72">
-                    Share the challenge you are working through. We will respond with a focused next step, not a generic capabilities deck.
+                    Tell us what slows your team down and which tools you use. We will identify a practical first workflow and explain what it would take to build and manage it.
                   </p>
                 </div>
                 <ContactForm
@@ -546,7 +549,7 @@ const Index = () => {
                       size="lg"
                       className="h-14 rounded-xl bg-white px-7 text-base text-[#242422] hover:bg-white/90"
                     >
-                      Request a technology review
+                      Book an AI workflow review
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                   }

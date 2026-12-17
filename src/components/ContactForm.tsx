@@ -62,7 +62,7 @@ export const ContactForm = ({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...formData,
-          enquiryType: 'Technology review',
+          enquiryType: 'AI workflow review',
         }),
       });
 
@@ -99,7 +99,7 @@ export const ContactForm = ({
       <DialogTrigger asChild>
         {trigger || (
           <Button size="lg" className="rounded-xl bg-primary text-white hover:bg-primary-hover">
-            Request a technology review
+            Book an AI workflow review
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
         )}
@@ -107,13 +107,13 @@ export const ContactForm = ({
       <DialogContent className="max-h-[92vh] overflow-y-auto rounded-[24px] border-black/10 bg-[#f8f7f4] p-6 sm:max-w-[680px] sm:p-8">
         <DialogHeader>
           <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-primary">
-            Technology review
+            AI workflow review
           </p>
           <DialogTitle className="font-editorial pt-2 text-4xl font-normal tracking-[-0.035em] text-[#242422] sm:text-5xl">
-            Tell us where the firm is feeling friction.
+            What would you like AI to take off your plate?
           </DialogTitle>
           <DialogDescription className="pt-2 text-base leading-7 text-black/52">
-            Share enough context for us to understand the operating challenge. We will respond with a practical next step rather than a generic sales deck.
+            Tell us about the work, the tools you use and the result you want. We will suggest a practical first workflow and explain our setup and ongoing management approach.
           </DialogDescription>
         </DialogHeader>
 
@@ -139,7 +139,7 @@ export const ContactForm = ({
                 type="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="you@firm.com"
+                placeholder="you@business.com"
                 required
                 className="h-12 rounded-xl border-black/10 bg-white"
               />
@@ -148,13 +148,13 @@ export const ContactForm = ({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="company">Firm</Label>
+              <Label htmlFor="company">Business</Label>
               <Input
                 id="company"
                 name="company"
                 value={formData.company}
                 onChange={handleChange}
-                placeholder="Firm name"
+                placeholder="Business name"
                 required
                 className="h-12 rounded-xl border-black/10 bg-white"
               />
@@ -166,7 +166,7 @@ export const ContactForm = ({
                 name="role"
                 value={formData.role}
                 onChange={handleChange}
-                placeholder="COO, CCO, Head of Operations..."
+                placeholder="Owner, Operations Manager, Team Lead..."
                 className="h-12 rounded-xl border-black/10 bg-white"
               />
             </div>
@@ -185,11 +185,11 @@ export const ContactForm = ({
                 <SelectValue placeholder="Select the closest fit" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="client-experience">Modernising the client experience</SelectItem>
+                <SelectItem value="client-experience">Handling enquiries and follow-ups</SelectItem>
                 <SelectItem value="workflow-automation">Automating operational workflows</SelectItem>
                 <SelectItem value="systems-integration">Connecting fragmented systems</SelectItem>
                 <SelectItem value="ai-adoption">Introducing AI with appropriate control</SelectItem>
-                <SelectItem value="technology-roadmap">Defining a technology roadmap</SelectItem>
+                <SelectItem value="technology-roadmap">Managing an existing AI workflow</SelectItem>
                 <SelectItem value="other">Something else</SelectItem>
               </SelectContent>
             </Select>
@@ -223,7 +223,7 @@ export const ContactForm = ({
               disabled={loading}
               className="h-12 rounded-xl bg-primary px-6 text-white hover:bg-primary-hover"
             >
-              {loading ? 'Sending request…' : 'Request review'}
+              {loading ? 'Sending request…' : 'Request workflow review'}
               {!loading && <ArrowRight className="ml-2 h-4 w-4" />}
             </Button>
           </div>

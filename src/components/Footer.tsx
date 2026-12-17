@@ -14,7 +14,7 @@ export const Footer = () => {
               <span className="text-xl font-medium tracking-[-0.02em]">Intelliwave</span>
             </a>
             <p className="mt-6 max-w-md text-sm leading-7 text-black/50">
-              A specialist technology partner helping UK wealth managers and financial advice firms modernise client acquisition, adviser operations, data and responsible AI.
+              Managed AI services for UK businesses. We build, run and improve workflows for enquiries, follow-ups, admin and knowledge, with ongoing support and clear accountability.
             </p>
           </div>
 

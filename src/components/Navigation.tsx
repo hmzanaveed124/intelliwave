@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import logo from '@/assets/intelliwave-logo.svg';
 import { ContactForm } from '@/components/ContactForm';
 import { cn } from '@/lib/utils';
+import { services, solutions } from '@/data/catalog';
 
 const navLinkClass =
   "relative inline-block text-black/62 transition-colors duration-300 hover:text-primary after:absolute after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 after:ease-out after:content-[''] hover:after:scale-x-100";
@@ -11,65 +12,16 @@ const navLinkClass =
 type NavLeaf = { label: string; href: string; description?: string };
 type NavColumn = { heading: string; items: NavLeaf[] };
 
-// Services describe our capabilities, grouped into two columns.
 const serviceColumns: NavColumn[] = [
-  {
-    heading: 'Growth and operations',
-    items: [
-      {
-        label: 'Digital Growth',
-        href: '/services/digital-growth',
-        description: 'Attract, convert and retain the right clients.',
-      },
-      {
-        label: 'Adviser Operations',
-        href: '/services/adviser-operations',
-        description: 'Connect workflows, systems and handovers.',
-      },
-      {
-        label: 'Client Experience & Product Engineering',
-        href: '/services/client-experience-product-engineering',
-        description: 'Design and build premium digital experiences.',
-      },
-    ],
-  },
-  {
-    heading: 'Intelligence and management',
-    items: [
-      {
-        label: 'Responsible AI',
-        href: '/services/responsible-ai',
-        description: 'Adopt AI with oversight and evidence.',
-      },
-      {
-        label: 'Data & Consumer Duty',
-        href: '/services/data-consumer-duty',
-        description: 'Turn scattered data into dependable evidence.',
-      },
-      {
-        label: 'Managed Technology',
-        href: '/services/managed-technology',
-        description: 'Run, secure and improve your systems.',
-      },
-    ],
-  },
+  { heading: 'Workflows we manage', items: services.slice(0, 3).map(entry => ({ label: entry.title, href: `/services/${entry.slug}` })) },
+  { heading: 'Build and ongoing care', items: services.slice(3).map(entry => ({ label: entry.title, href: `/services/${entry.slug}` })) },
 ];
-
-// Solutions are problem-led, not a repeat of the service categories.
-const solutionItems: NavLeaf[] = [
-  { label: 'Client onboarding', href: '/solutions/client-onboarding' },
-  { label: 'Annual review automation', href: '/solutions/annual-review-automation' },
-  { label: 'CRM modernisation', href: '/solutions/crm-modernisation' },
-  { label: 'Digital client acquisition', href: '/solutions/digital-client-acquisition' },
-  { label: 'Consumer Duty reporting', href: '/solutions/consumer-duty-management-information' },
-  { label: 'Responsible AI governance', href: '/solutions/responsible-ai-adoption' },
-  { label: 'Client and adviser portals', href: '/solutions/client-adviser-portals' },
-  { label: 'Financial promotion workflows', href: '/solutions/financial-promotion-workflows' },
-];
+const solutionItems: NavLeaf[] = solutions.slice(0, 3).map(entry => ({ label: entry.title, href: `/solutions/${entry.slug}` }));
+solutionItems.push({ label: 'AI for professional firms', href: '/solutions/responsible-ai-adoption' });
 
 const simpleLinks: NavLeaf[] = [
   { label: 'Approach', href: '/#approach' },
-  { label: 'Insights', href: '/insights' },
+  { label: 'How we charge', href: '/pricing' },
   { label: 'About', href: '/#about' },
 ];
 
@@ -221,7 +173,7 @@ export const Navigation = () => {
               >
                 <div className="overflow-hidden rounded-2xl border border-black/8 bg-white p-3 shadow-[0_24px_60px_rgba(27,27,25,0.14)]">
                   <p className="px-3 pb-2 pt-2 text-[11px] font-medium uppercase tracking-[0.18em] text-black/40">
-                    Outcomes for the problems firms are already trying to solve
+                    Practical workflows for your business
                   </p>
                   <div className="grid grid-cols-2 gap-0.5">
                     {solutionItems.map((item) => (
@@ -254,7 +206,7 @@ export const Navigation = () => {
               formspreeId="mjkazjpv"
               trigger={
                 <Button className="h-12 rounded-xl bg-primary px-6 text-[15px] text-white shadow-none hover:bg-primary-hover">
-                  Discuss your technology roadmap
+                  Discuss your workflow
                 </Button>
               }
             />
@@ -326,7 +278,7 @@ export const Navigation = () => {
                 formspreeId="mjkazjpv"
                 trigger={
                   <Button className="h-12 w-full rounded-xl bg-primary text-white hover:bg-primary-hover">
-                    Discuss your technology roadmap
+                    Discuss your workflow
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
                 }
