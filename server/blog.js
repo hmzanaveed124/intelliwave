@@ -3,7 +3,7 @@ const slugRx = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const published = '_type == "post" && !(_id in path("drafts.**")) && defined(slug.current) && defined(publishedAt) && publishedAt <= now()';
 const fields = '_id,title,"slug":slug.current,excerpt,publishedAt,updatedAt,featured,tags,seoTitle,seoDescription,sourceUrl,sourceLabel,disclaimer,author->{name,role},category->{title,"slug":slug.current},heroImage{alt,caption,crop,hotspot,"url":asset->url},ogImage{alt,"url":asset->url}';
 export async function queryPosts(slug, env = process.env, fetcher = fetch) {
-  const project = env.SANITY_PROJECT_ID;
+  const project = env.SANITY_PROJECT_ID || 'y84t9ngo';
   const dataset = env.SANITY_DATASET || 'production';
   if (!project || !/^[a-z0-9]+$/.test(project) || !/^[a-z0-9_-]+$/.test(dataset)) throw new Error('CMS not configured');
   // Do not point this at ComplyVault's content lake.

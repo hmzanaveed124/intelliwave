@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && npm run build:studio",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:studio": "npm install --prefix studio --no-audit --no-fund --package-lock=false && npm run --prefix studio build -- ../dist/studio",
+    "test:blog": "node --test tests/blog.test.js"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",
