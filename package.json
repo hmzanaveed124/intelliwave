@@ -9,7 +9,7 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "build:studio": "npm install --prefix studio --no-audit --no-fund --package-lock=false && npm run --prefix studio build -- ../dist/studio",
+    "build:studio": "npm install --prefix studio --no-audit --no-fund --package-lock=false && npm run --prefix studio build -- ../dist/studio --yes && test -s dist/studio/index.html",
     "test:blog": "node --test tests/blog.test.js"
   },
   "dependencies": {
