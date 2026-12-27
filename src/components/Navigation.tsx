@@ -23,6 +23,7 @@ const simpleLinks: NavLeaf[] = [
   { label: 'Approach', href: '/#approach' },
   { label: 'How we charge', href: '/pricing' },
   { label: 'About', href: '/#about' },
+  { label: 'Blog', href: '/blog' },
 ];
 
 // Flat list of every service leaf for the mobile menu.

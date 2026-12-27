@@ -24,9 +24,11 @@ Crawl-delay: 2
 
 # Sitemap
 Sitemap: https://www.intelliwave.co/sitemap.xml
+Sitemap: https://www.intelliwave.co/blog/sitemap.xml
 
 # Disallow admin and private areas
 Disallow: /admin/
+Disallow: /studio
 Disallow: /private/
 Disallow: /api/
 Disallow: /_next/

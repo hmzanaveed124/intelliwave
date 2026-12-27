@@ -1,0 +1,7 @@
+{"_id":"category-managed-ai","_type":"category","title":"Managed AI Services","slug":{"_type":"slug","current":"managed-ai"}}
+{"_id":"category-enquiry-follow-up","_type":"category","title":"Enquiry & Follow-up Automation","slug":{"_type":"slug","current":"enquiry-follow-up"}}
+{"_id":"category-admin-automation","_type":"category","title":"Admin & Workflow Automation","slug":{"_type":"slug","current":"admin-automation"}}
+{"_id":"category-ai-assistants","_type":"category","title":"AI Knowledge Assistants","slug":{"_type":"slug","current":"ai-assistants"}}
+{"_id":"category-trades","_type":"category","title":"AI for Trades and Local Services","slug":{"_type":"slug","current":"trades"}}
+{"_id":"category-responsible-ai","_type":"category","title":"Responsible AI & Data Protection","slug":{"_type":"slug","current":"responsible-ai"}}
+{"_id":"author-intelliwave","_type":"author","name":"Intelliwave","slug":{"_type":"slug","current":"intelliwave"}}

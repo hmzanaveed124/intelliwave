@@ -1,8 +1,38 @@
 {
-  "rewrites": [
+  "routes": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "src": "^/blog/sitemap\\.xml$",
+      "dest": "/api/blog?format=sitemap"
+    },
+    {
+      "src": "^/blog/([a-z0-9]+(?:-[a-z0-9]+)*)/?$",
+      "dest": "/api/blog?slug=$1"
+    },
+    {
+      "src": "^/blog/?$",
+      "dest": "/api/blog"
+    },
+    {
+      "src": "^/blog/.*$",
+      "dest": "/api/blog?slug=INVALID"
+    },
+    {
+      "src": "^/studio(?:/.*)?$",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      },
+      "continue": true
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/studio(?:/.*)?$",
+      "dest": "/studio/index.html"
+    },
+    {
+      "src": "^/.*$",
+      "dest": "/index.html"
     }
   ]
 }
