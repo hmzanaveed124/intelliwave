@@ -29,13 +29,19 @@ export function imageUrl(image, width = 1200) {
   try {
     const u = new URL(image?.url);
     if (u.protocol !== 'https:' || u.hostname !== 'cdn.sanity.io' || !u.pathname.startsWith('/images/')) return '';
-    u.searchParams.set('w', String(width)); u.searchParams.set('auto','format'); u.searchParams.set('fit','max');
+    u.searchParams.set('w', String(width)); u.searchParams.set('auto','format'); u.searchParams.set('q','90'); u.searchParams.set('fit','max');
     return u.href;
   } catch { return ''; }
 }
 function picture(img, width, lazy = true) {
   const url = imageUrl(img,width);
-  return url ? '<figure><img src="'+esc(url)+'" alt="'+esc(img.alt || '')+'" '+(lazy?'loading="lazy"':'fetchpriority="high"')+' decoding="async">'+(img.caption?'<figcaption>'+esc(img.caption)+'</figcaption>':'')+'</figure>' : '';
+  if (!url) return '';
+  const dimensions = new URL(img.url).pathname.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i);
+  const maxWidth = Math.min(width, dimensions ? Number(dimensions[1]) : width);
+  const candidates = [...new Set([480, 640, 960, 1200, 1600, 2000].filter(w => w < maxWidth).concat(maxWidth))];
+  const srcset = candidates.map(w => imageUrl(img,w)+' '+w+'w').join(', ');
+  const sizes = lazy ? '(min-width: 1150px) 1102px, calc(100vw - 48px)' : '(min-width: 898px) 850px, calc(100vw - 48px)';
+  return '<figure><img src="'+esc(imageUrl(img,maxWidth))+'" srcset="'+esc(srcset)+'" sizes="'+esc(sizes)+'" alt="'+esc(img.alt || '')+'" '+(lazy?'loading="lazy"':'fetchpriority="high"')+' decoding="async">'+(img.caption?'<figcaption>'+esc(img.caption)+'</figcaption>':'')+'</figure>';
 }
 function inline(block) {
   return (block.children || []).map(span => {
@@ -80,7 +86,7 @@ export function validPosts(posts) {
   return (Array.isArray(posts)?posts:[]).filter(p => p && slugRx.test(p.slug || '') && p.title && p.publishedAt && Date.parse(p.publishedAt)<=Date.now());
 }
 function card(p) {
-  return '<article class="card">'+picture(p.heroImage,640)+'<div><span class="category">'+esc(p.category?.title || 'Managed AI')+'</span><h2><a href="/blog/'+esc(p.slug)+'">'+esc(p.title)+'</a></h2><p>'+esc(p.excerpt)+'</p><time class="meta" datetime="'+esc(p.publishedAt)+'">'+esc(date(p.publishedAt))+'</time></div></article>';
+  return '<article class="card">'+picture(p.heroImage,2200)+'<div><span class="category">'+esc(p.category?.title || 'Managed AI')+'</span><h2><a href="/blog/'+esc(p.slug)+'">'+esc(p.title)+'</a></h2><p>'+esc(p.excerpt)+'</p><time class="meta" datetime="'+esc(p.publishedAt)+'">'+esc(date(p.publishedAt))+'</time></div></article>';
 }
 export function renderIndex(posts) {
   posts=validPosts(posts);
@@ -93,7 +99,7 @@ export function renderArticle(p, others = []) {
   const description=p.seoDescription || p.excerpt;
   const related=validPosts(others).filter(x=>x.slug!==p.slug && x.category?.slug===p.category?.slug).slice(0,3);
   const path='/blog/'+p.slug;
-  return shell({title:p.seoTitle || p.title, description,path,image,type:'article',data:{'@context':'https://schema.org','@type':'BlogPosting',headline:p.title,description:p.excerpt,datePublished:p.publishedAt,dateModified:p.updatedAt || p.publishedAt,mainEntityOfPage:SITE+path,author:{'@type':'Organization',name:p.author?.name || 'Intelliwave'},publisher:{'@type':'Organization',name:'Intelliwave',url:SITE},...(image?{image}: {})},body:'<article class="article"><a href="/blog">← All articles</a><p class="category" style="margin-top:26px">'+esc(p.category?.title || 'Managed AI')+'</p><h1>'+esc(p.title)+'</h1><p class="lead">'+esc(p.excerpt)+'</p><p class="meta">'+esc(p.author?.name||'Intelliwave')+' · <time datetime="'+esc(p.publishedAt)+'">'+esc(date(p.publishedAt))+'</time></p>'+picture(p.heroImage,1400,false)+'<div class="prose">'+renderBody(p.body)+'</div>'+(source?'<p>Primary source: <a href="'+esc(source)+'">'+esc(p.sourceLabel || p.sourceUrl)+'</a></p>':'')+(p.disclaimer?'<p class="meta">'+esc(p.disclaimer)+'</p>':'')+'<section class="cta"><h2>Could AI remove friction from your workflow?</h2><p>We build, run and improve managed AI workflows for UK businesses.</p><a class="button" href="/#contact">Discuss your workflow</a></section></article>'+(related.length?'<h2>Related articles</h2><div class="grid">'+related.map(card).join('')+'</div>':'')});
+  return shell({title:p.seoTitle || p.title, description,path,image,type:'article',data:{'@context':'https://schema.org','@type':'BlogPosting',headline:p.title,description:p.excerpt,datePublished:p.publishedAt,dateModified:p.updatedAt || p.publishedAt,mainEntityOfPage:SITE+path,author:{'@type':'Organization',name:p.author?.name || 'Intelliwave'},publisher:{'@type':'Organization',name:'Intelliwave',url:SITE},...(image?{image}: {})},body:'<article class="article"><a href="/blog">← All articles</a><p class="category" style="margin-top:26px">'+esc(p.category?.title || 'Managed AI')+'</p><h1>'+esc(p.title)+'</h1><p class="lead">'+esc(p.excerpt)+'</p><p class="meta">'+esc(p.author?.name||'Intelliwave')+' · <time datetime="'+esc(p.publishedAt)+'">'+esc(date(p.publishedAt))+'</time></p>'+picture(p.heroImage,2200,false)+'<div class="prose">'+renderBody(p.body)+'</div>'+(source?'<p>Primary source: <a href="'+esc(source)+'">'+esc(p.sourceLabel || p.sourceUrl)+'</a></p>':'')+(p.disclaimer?'<p class="meta">'+esc(p.disclaimer)+'</p>':'')+'<section class="cta"><h2>Could AI remove friction from your workflow?</h2><p>We build, run and improve managed AI workflows for UK businesses.</p><a class="button" href="/#contact">Discuss your workflow</a></section></article>'+(related.length?'<h2>Related articles</h2><div class="grid">'+related.map(card).join('')+'</div>':'')});
 }
 export function sitemap(posts) {
   return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+SITE+'/blog</loc></url>'+validPosts(posts).map(p=>'<url><loc>'+SITE+'/blog/'+esc(p.slug)+'</loc><lastmod>'+esc(p.updatedAt || p.publishedAt)+'</lastmod></url>').join('')+'</urlset>';
