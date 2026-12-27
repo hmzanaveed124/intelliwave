@@ -25,6 +25,7 @@ export const Footer = () => {
                 <a href="/#services" className="hover:text-black">Services</a>
                 <a href="/#approach" className="hover:text-black">Approach</a>
                 <a href="/#about" className="hover:text-black">About</a>
+                <a href="/blog" className="hover:text-black">Blog</a>
                 <a href="/#contact" className="hover:text-black">Contact</a>
               </div>
             </div>

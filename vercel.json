@@ -1,6 +1,18 @@
 {
   "rewrites": [
     {
+      "source": "/blog/sitemap.xml",
+      "destination": "/api/blog?format=sitemap"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/blog?slug=:slug"
+    },
+    {
+      "source": "/blog",
+      "destination": "/api/blog"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

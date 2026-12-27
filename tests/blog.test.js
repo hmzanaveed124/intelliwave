@@ -1,0 +1,7 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {safeHref,renderBody,renderIndex,renderArticle,sitemap,queryPosts} from '../server/blog.js';
+const post={title:'Test <article>',slug:'test-article',excerpt:'Example text',publishedAt:'2026-01-01T12:00:00Z',body:[{_type:'block',style:'h2',children:[{text:'<script>bad</script>',marks:[]}]}]};
+test('HTML and link escaping',()=>{assert.equal(safeHref('javascript:alert(1)'),''); assert.equal(safeHref('//example.com'),''); assert.equal(safeHref('/services/managed-ai'),'/services/managed-ai');assert.match(renderBody(post.body),/&lt;script&gt;/);assert.doesNotMatch(renderArticle(post),/<script>bad/);});
+test('canonical, sitemap, draft/future validation at response level',()=>{assert.match(renderArticle(post),/https:\/\/www.intelliwave.co\/blog\/test-article/);assert.match(renderIndex([post]),/test-article/);assert.match(sitemap([post]),/test-article/);assert.doesNotMatch(sitemap([{...post,slug:'future-post',publishedAt:'9999-01-01'}]),/future-post/);});
+test('queries only the dedicated published project, parameterises slug',async()=>{let url;await queryPosts('test-article',{SANITY_PROJECT_ID:'test123'},async u=>{url=u;return {ok:true,json:async()=>({result:null})}});assert.equal(url.searchParams.get('perspective'),'published'); assert.equal(url.searchParams.get('$slug'),'"test-article"');assert.match(url.searchParams.get('query'),/publishedAt <= now\(\)/);await assert.rejects(queryPosts(null,{SANITY_PROJECT_ID:'2997lgct'}));});
